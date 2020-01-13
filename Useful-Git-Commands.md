@@ -1,12 +1,12 @@
 ### Table of Contents
-**[Committing and pushing submodule changes](#installation-instructions)**<br>
+**[Committing and pushing submodule changes](#pushing-submodule-changes)**<br>
 **[Usage Instructions](#usage-instructions)**<br>
 **[Troubleshooting](#troubleshooting)**<br>
 **[Compatibility](#compatibility)**<br>
 **[Notes and Miscellaneous](#notes-and-miscellaneous)**<br>
 
 
-## Committing and pushing submodule changes
+## Pushing Submodule Changes
 **Make sure that your submodule branches and root repo branch are on the intended branches for commits**
 
 
