@@ -26,7 +26,7 @@ git config --global status.submoduleSummary true
   ``` 
 </details>
 
-From [stackoverflow](https://stackoverflow.com/questions/45678862/git-submodule-update-vs-git-submodule-sync/45679261):
+["git submodule update vs git submodule sync"](https://stackoverflow.com/questions/45678862/git-submodule-update-vs-git-submodule-sync/45679261):
 > Update is basically doing git pull in each submodule (except without a branch, since the main repo specifies a commit directly). 
 
 > The tricky one is sync. Imagine you clone a project with submodules, then later the upstream project changes one of the submodules to point to a different URL.
