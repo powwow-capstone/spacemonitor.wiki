@@ -1,3 +1,4 @@
+[Regarding submodules within the superproject](https://medium.com/fiverr-engineering/working-with-git-submodules-ec6210801e07):
 > Think of the commit ID as a version. Across branches and tags, the commit ID is what’s important. If we commit and push to a submodule, The main project’s repo now points to our current submodule’s commit. Now we need to commit the update to the main project.**
 
 ### Table of Contents
