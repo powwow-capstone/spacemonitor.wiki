@@ -1,6 +1,6 @@
 ## Running with Docker
 
-1. Install Docker. (For Windows, install docker toolbox)
+1. Install and launch Docker. (For Windows, install docker toolbox)
 
 2. Get the .env file and put it in the root
 
