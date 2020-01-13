@@ -9,6 +9,8 @@ https://medium.com/@porteneuve/mastering-git-submodules-34c65e940407
 
 https://git-scm.com/book/en/v2/Git-Tools-Submodules
 
+https://medium.com/fiverr-engineering/working-with-git-submodules-ec6210801e07
+
 ## About the project repository structure
 The project root directory currently has 3 main directories: `backend` (submodule), `frontend` (submodule), and `data_analysis`.
 
