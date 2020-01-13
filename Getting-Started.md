@@ -18,9 +18,9 @@ git config --global status.submoduleSummary true
 ```
 
 ## Pull superproject repository and update submodules automatically:
+**Please read the block quote below regarding "git submodule update vs git submodule sync" before executing this command.**
 <details>
-  <summary>Click here for command BUT PLEASE READ BLOCK QUOTE BELOW FIRST</summary> 
-  
+  <summary>Click here to show the command</summary> 
   ```
   git pull "$@" && git submodule sync --recursive && git submodule update --init --recursive
   ``` 
