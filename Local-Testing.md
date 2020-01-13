@@ -20,13 +20,14 @@ localhost:5000 for backend
 localhost:3000 for frontend
 ```
 
-frontend packages: 
+## Running only frontend
+Install frontend node packages: 
 ```
 cd frontend
 npm install 
 ```
 
-To Start the Frontend:
+To start the frontend:
 Make sure you're in the frontend directory
 ```
 npm start
