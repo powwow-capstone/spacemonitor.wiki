@@ -6,9 +6,12 @@
 **[Checkout Branch and Pull](#checkout-branch-and-pull)**<br>
 **[Pushing Submodule Changes](#pushing-submodule-changes)**<br>
 **[Recursively Creating Branches](#recursively-creating-branches)**<br>
+**[Show Updates to Submodules](#show-updates-to-submodules)**<br>
+**[Reset All Changes](#reset-all-changes)**<br>
 **[Notes and Miscellaneous](#notes-and-miscellaneous)**<br>
 
 ## Point to a Branch in a Submodule
+**This is a Git configuration**
 Set the project to always update from a specific module’s branch (latest commit). Usually we’d set this to ‘master’ or ‘stable’.
 ```
 git config -f .gitmodules submodule.<MODULE_NAME>.branch <BRANCH_NAME>
@@ -113,6 +116,20 @@ git submodule foreach 'git stash'
 
 ```
 git submodule foreach 'git checkout -b newBranch'
+```
+
+## Show Updates to Submodules
+**This is a Git configuration**
+Set up Git to show updates to submodules on git status:
+```
+git config status.submodulesummary 1
+```
+
+## Reset All Changes
+Reset all the changes and remove untracked files:
+```
+git submodule foreach git reset --hard
+git submodule foreach git clean -fd
 ```
 
 ## Notes and Miscellaneous
