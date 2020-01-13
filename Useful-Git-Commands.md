@@ -122,7 +122,7 @@ git submodule foreach 'git checkout -b newBranch'
 ## Show Updates to Submodules
 **This is a Git configuration**
 
-Set up Git to show updates to submodules on git status:
+Set up Git to show updates to submodules on `git status`:
 ```
 git config status.submodulesummary 1
 ```
