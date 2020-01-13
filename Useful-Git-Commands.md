@@ -2,7 +2,7 @@
 **[Checkout Branch and Pull](#checkout-branch-and-pull)**<br>
 **[Pushing Submodule Changes](#pushing-submodule-changes)**<br>
 **[Recursively Creating Branches](#recursively-creating-branches)**<br>
-**[Point to a Branch](point-to-a-branch)**<br>
+**[Point to a Branch](#point-to-a-branch)**<br>
 **[Notes and Miscellaneous](#notes-and-miscellaneous)**<br>
 
 ## Checkout Branch and Pull
@@ -100,9 +100,11 @@ git submodule foreach 'git checkout -b newBranch'
 ```
 
 ## Point to a Branch
+Set the project to always update from a specific module’s branch (latest commit). Usually we’d set this to ‘master’ or ‘stable’.
 ```
 git config -f .gitmodules submodule.<MODULE_NAME>.branch <BRANCH_NAME>
 ```
+Next time we update submodules, the latest commit in the specified branch will be checked out.
 
 ## Notes and Miscellaneous
 [Tracking Branches in Submodules](https://stackoverflow.com/questions/1777854/how-can-i-specify-a-branch-tag-when-adding-a-git-submodule/18799234#18799234)
