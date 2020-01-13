@@ -4,7 +4,7 @@
 **[Point to a Branch in a Submodule](#point-to-a-branch-in-a-submodule)**<br>
 **[Automatic Fetch and Rebase Submodule](#automatic-fetch-and-rebase-submodule)**<br>
 **[Checkout Branch and Pull](#checkout-branch-and-pull)**<br>
-**[Pushing Submodule Changes](#pushing-submodule-changes)**<br>
+**[Pushing from a Project with Submodules](#pushing-from-a-project-with-submodules)**<br>
 **[Recursively Creating Branches](#recursively-creating-branches)**<br>
 **[Show Updates to Submodules](#show-updates-to-submodules)**<br>
 **[Reset All Changes](#reset-all-changes)**<br>
@@ -31,7 +31,7 @@ git submodule foreach --recursive git checkout <BRANCH_NAME>
 git submodule foreach --recursive git pull origin <BRANCH_NAME>
 ```
 
-## Pushing Submodule Changes
+## Pushing from a Project with Submodules
 **Make sure that your submodule branches and root repo branch are on the intended branches for commits**
 
 A note from [stackoverflow](https://stackoverflow.com/questions/39672720/checkout-branch-in-git-submodule):
