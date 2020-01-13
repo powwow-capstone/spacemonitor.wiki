@@ -1,10 +1,16 @@
 ### Table of Contents
-**[Committing and pushing submodule changes](#pushing-submodule-changes)**<br>
-**[Usage Instructions](#usage-instructions)**<br>
+**[Checkout Branch and Pull](#checkout-branch-and-pull)**<br>
+**[Pushing Submodule Changes](#pushing-submodule-changes)**<br>
+**[Recursively Creating Branches](#recursively-creating-branches)**<br>
 **[Troubleshooting](#troubleshooting)**<br>
 **[Compatibility](#compatibility)**<br>
 **[Notes and Miscellaneous](#notes-and-miscellaneous)**<br>
 
+## Checkout Branch and Pull
+```
+git submodule foreach --recursive git checkout <branch>
+git submodule foreach --recursive git pull origin <branch>
+```
 
 ## Pushing Submodule Changes
 **Make sure that your submodule branches and root repo branch are on the intended branches for commits**
@@ -41,7 +47,7 @@ git push --recurse-submodules=check
 From the [git-scm tutorial](https://git-scm.com/book/en/v2/Git-Tools-Submodules):
 > The “check” option will make push simply fail if any of the committed submodule changes haven’t been pushed.
 
-#### Method 3
+#### Method 3 (manual pushes)
 1. Change to the modified/untracked directory.
 ```
 $ cd frontend
@@ -79,3 +85,9 @@ $ git add frontend
 $ git commit -m "Updated SimpleMap.js in frontend"
 $ git push origin <branch>
 ```
+
+## Recursively Creating Branches
+
+## Troubleshooting
+Detached HEAD:
+https://stackoverflow.com/questions/10228760/fix-a-git-detached-head
