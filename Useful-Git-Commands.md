@@ -87,7 +87,3 @@ $ git push origin <branch>
 ```
 
 ## Recursively Creating Branches
-
-## Troubleshooting
-Detached HEAD:
-https://stackoverflow.com/questions/10228760/fix-a-git-detached-head
