@@ -87,3 +87,11 @@ $ git push origin <branch>
 ```
 
 ## Recursively Creating Branches
+Optional: Stash ongoing work in several submodules
+```
+git submodule foreach 'git stash'
+```
+
+```
+git submodule foreach 'git checkout -b newBranch'
+```
