@@ -1,0 +1,78 @@
+Table of Contents:
+[Committing and pushing submodule changes to Github][Committing and pushing submodule changes to Github]
+
+
+
+## Committing and pushing submodule changes to Github
+**Make sure that your submodule branches and root repo branch are on the intended branches for commits**
+
+
+### Example
+As an example, I've updated a file in the `frontend` submodule directory and I want to push my updates to BOTH the superproject repo and the corresponding submodule repo. Running `git status` in the project root directory produces the following output:
+```
+$ git status
+On branch master
+Your branch is up to date with 'origin/master'.
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+  (commit or discard the untracked or modified content in submodules)
+	modified:   frontend (modified content)
+
+no changes added to commit (use "git add" and/or "git commit -a")
+```
+
+#### Method 1
+```
+git push --recurse-submodules=on-demand
+```
+From the [git-scm tutorial](https://git-scm.com/book/en/v2/Git-Tools-Submodules):
+> [The "on-demand" option will] go into each submodule and manually push to the remotes to make sure they’re externally available and then try this push again.
+
+
+#### Method 2
+```
+git push --recurse-submodules=check
+```
+From the [git-scm tutorial](https://git-scm.com/book/en/v2/Git-Tools-Submodules):
+> The “check” option will make push simply fail if any of the committed submodule changes haven’t been pushed.
+
+#### Method 3
+1. Change to the modified/untracked directory.
+```
+$ cd frontend
+```
+
+2. Add and commit your changes to the submodule's own repository.
+```
+$ git add src/components/SimpleMap.js
+$ git commit -m "Updated map"
+```
+
+3. Push your changes.
+```
+$ git push origin <branch>
+```
+
+4. Return to the project root directory and run `git status`. Note that the frontend directory shows "(new commits)" instead of "(modified)" now
+```
+$ cd ..
+$ git status
+On branch master
+Your branch is up to date with 'origin/master'.
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   frontend (new commits)
+
+no changes added to commit (use "git add" and/or "git commit -a")
+```
+
+5. Add and commit the changes to the submodule.
+```
+$ git add frontend
+$ git commit -m "Updated SimpleMap.js in frontend"
+$ git push origin <branch>
+```
