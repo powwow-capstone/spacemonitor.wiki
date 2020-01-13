@@ -2,12 +2,13 @@
 **[Checkout Branch and Pull](#checkout-branch-and-pull)**<br>
 **[Pushing Submodule Changes](#pushing-submodule-changes)**<br>
 **[Recursively Creating Branches](#recursively-creating-branches)**<br>
+**[Point to a Branch](point-to-a-branch)**<br>
 **[Notes and Miscellaneous](#notes-and-miscellaneous)**<br>
 
 ## Checkout Branch and Pull
 ```
-git submodule foreach --recursive git checkout <branch>
-git submodule foreach --recursive git pull origin <branch>
+git submodule foreach --recursive git checkout <BRANCH_NAME>
+git submodule foreach --recursive git pull origin <BRANCH_NAME>
 ```
 
 ## Pushing Submodule Changes
@@ -34,18 +35,20 @@ no changes added to commit (use "git add" and/or "git commit -a")
 
 #### Method 1
 ```
-git push --recurse-submodules=on-demand
-```
-From the [git-scm tutorial](https://git-scm.com/book/en/v2/Git-Tools-Submodules):
-> [The "on-demand" option will] go into each submodule and manually push to the remotes to make sure they’re externally available and then try this push again.
-
-
-#### Method 2
-```
 git push --recurse-submodules=check
 ```
-From the [git-scm tutorial](https://git-scm.com/book/en/v2/Git-Tools-Submodules):
-> The “check” option will make push simply fail if any of the committed submodule changes haven’t been pushed.
+From [Medium](https://medium.com/fiverr-engineering/working-with-git-submodules-ec6210801e07):
+> [The “check” option will] block us from pushing to the project until all submodules have been pushed
+
+#### Method 2 (risky)
+```
+git push --recurse-submodules=on-demand
+```
+From [Medium](https://medium.com/fiverr-engineering/working-with-git-submodules-ec6210801e07):
+> [The "on-demand" option will] go in each submodule and push it before pushing the parent project.
+
+
+
 
 #### Method 3 (manual pushes)
 1. Change to the modified/untracked directory.
@@ -61,7 +64,7 @@ $ git commit -m "Updated map"
 
 3. Push your changes.
 ```
-$ git push origin <branch>
+$ git push origin <BRANCH_NAME>
 ```
 
 4. Return to the project root directory and run `git status`. Note that the frontend directory shows "(new commits)" instead of "(modified)" now
@@ -83,7 +86,7 @@ no changes added to commit (use "git add" and/or "git commit -a")
 ```
 $ git add frontend
 $ git commit -m "Updated SimpleMap.js in frontend"
-$ git push origin <branch>
+$ git push origin <BRANCH_NAME>
 ```
 
 ## Recursively Creating Branches
@@ -95,5 +98,11 @@ git submodule foreach 'git stash'
 ```
 git submodule foreach 'git checkout -b newBranch'
 ```
+
+## Point to a Branch
+```
+git config -f .gitmodules submodule.<MODULE_NAME>.branch <BRANCH_NAME>
+```
+
 ## Notes and Miscellaneous
 [Tracking Branches in Submodules](https://stackoverflow.com/questions/1777854/how-can-i-specify-a-branch-tag-when-adding-a-git-submodule/18799234#18799234)
