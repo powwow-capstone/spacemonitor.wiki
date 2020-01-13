@@ -96,3 +96,4 @@ git submodule foreach 'git stash'
 git submodule foreach 'git checkout -b newBranch'
 ```
 ## Notes and Miscellaneous
+[Tracking Branches in Submodules](https://stackoverflow.com/questions/1777854/how-can-i-specify-a-branch-tag-when-adding-a-git-submodule/18799234#18799234)
