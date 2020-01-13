@@ -56,14 +56,14 @@ no changes added to commit (use "git add" and/or "git commit -a")
 
 #### Method 1
 ```
-git push --recurse-submodules=check
+git push --recurse-submodules=check origin <BRANCH_NAME>
 ```
 From [Medium](https://medium.com/fiverr-engineering/working-with-git-submodules-ec6210801e07):
 > [The “check” option will] block us from pushing to the project until all submodules have been pushed
 
 #### Method 2 (risky)
 ```
-git push --recurse-submodules=on-demand
+git push --recurse-submodules=on-demand origin <BRANCH_NAME>
 ```
 From [Medium](https://medium.com/fiverr-engineering/working-with-git-submodules-ec6210801e07):
 > [The "on-demand" option will] go in each submodule and push it before pushing the parent project.
