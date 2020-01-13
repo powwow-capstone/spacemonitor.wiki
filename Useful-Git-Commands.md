@@ -12,6 +12,7 @@
 
 ## Point to a Branch in a Submodule
 **This is a Git configuration**
+
 Set the project to always update from a specific module’s branch (latest commit). Usually we’d set this to ‘master’ or ‘stable’.
 ```
 git config -f .gitmodules submodule.<MODULE_NAME>.branch <BRANCH_NAME>
@@ -120,6 +121,7 @@ git submodule foreach 'git checkout -b newBranch'
 
 ## Show Updates to Submodules
 **This is a Git configuration**
+
 Set up Git to show updates to submodules on git status:
 ```
 git config status.submodulesummary 1
