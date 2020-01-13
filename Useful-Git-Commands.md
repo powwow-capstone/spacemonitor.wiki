@@ -13,6 +13,8 @@ git submodule foreach --recursive git pull origin <branch>
 ## Pushing Submodule Changes
 **Make sure that your submodule branches and root repo branch are on the intended branches for commits**
 
+[Note on checking out a branch in a submodule](https://stackoverflow.com/questions/39672720/checkout-branch-in-git-submodule):
+> A submodule is always checked out as a detached HEAD (meansing at a SHA1). When you change that, and make any new commit (or change the current commit by a branch checkout), don't forget to: 1) push that commit to the submodule repote repo (its own origin) 2) go to the parent repo, and add, commit and push the new submodule SHA1. The parent repo stores said submodule SHA1 as a gitlink, a special entry in its index
 
 ### Example
 As an example, I've updated a file in the `frontend` submodule directory and I want to push my updates to BOTH the superproject repo and the corresponding submodule repo. Running `git status` in the project root directory produces the following output:
@@ -94,5 +96,3 @@ git submodule foreach 'git stash'
 git submodule foreach 'git checkout -b newBranch'
 ```
 ## Notes and Miscellaneous
-[Checkout branch in submodule](https://stackoverflow.com/questions/39672720/checkout-branch-in-git-submodule)
-> A submodule is always checked out as a detached HEAD (meansing at a SHA1). When you change that, and make any new commit (or change the current commit by a branch checkout), don't forget to: 1) push that commit to the submodule repote repo (its own origin) 2) go to the parent repo, and add, commit and push the new submodule SHA1. The parent repo stores said submodule SHA1 as a gitlink, a special entry in its index
