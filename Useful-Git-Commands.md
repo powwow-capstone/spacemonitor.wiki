@@ -1,9 +1,25 @@
+> Think of the commit ID as a version. Across branches and tags, the commit ID is what’s important. If we commit and push to a submodule, The main project’s repo now points to our current submodule’s commit. Now we need to commit the update to the main project.**
+
 ### Table of Contents
+**[Point to a Branch in a Submodule](#point-to-a-branch-in-a-submodule)**<br>
+**[Automatic Fetch and Rebase Submodule](#automatic-fetch-and-rebase-submodule)**<br>
 **[Checkout Branch and Pull](#checkout-branch-and-pull)**<br>
 **[Pushing Submodule Changes](#pushing-submodule-changes)**<br>
 **[Recursively Creating Branches](#recursively-creating-branches)**<br>
-**[Point to a Branch](#point-to-a-branch)**<br>
 **[Notes and Miscellaneous](#notes-and-miscellaneous)**<br>
+
+## Point to a Branch in a Submodule
+Set the project to always update from a specific module’s branch (latest commit). Usually we’d set this to ‘master’ or ‘stable’.
+```
+git config -f .gitmodules submodule.<MODULE_NAME>.branch <BRANCH_NAME>
+```
+Next time we update submodules, the latest commit in the specified branch will be checked out.
+
+## Automatic Fetch and Rebase Submodule
+If we don’t want to navigate into the module and fetch it manually, we can update from the remote repository. Now we only have to commit the change in your parent project.
+```
+git submodule update --remote --rebase
+```
 
 ## Checkout Branch and Pull
 ```
@@ -98,13 +114,6 @@ git submodule foreach 'git stash'
 ```
 git submodule foreach 'git checkout -b newBranch'
 ```
-
-## Point to a Branch
-Set the project to always update from a specific module’s branch (latest commit). Usually we’d set this to ‘master’ or ‘stable’.
-```
-git config -f .gitmodules submodule.<MODULE_NAME>.branch <BRANCH_NAME>
-```
-Next time we update submodules, the latest commit in the specified branch will be checked out.
 
 ## Notes and Miscellaneous
 [Tracking Branches in Submodules](https://stackoverflow.com/questions/1777854/how-can-i-specify-a-branch-tag-when-adding-a-git-submodule/18799234#18799234)
