@@ -2,7 +2,7 @@
 **WARNING: EXPERIMENTAL**
 ## Switching between the staging and production environments 
 
-The `dev` and `prod` scripts are quick and dirty bash scripts for switching between the development (staging branches) and production (master branches) development environments respectively across both submodules and the superproject repository.
+The `dev` and `prod` files are quick and dirty bash scripts for switching between the development (staging branches) and production (master branches) development environments respectively across both submodules and the superproject repository.
 
 **Note that these scripts both call `git submodule update --remote --merge` and will merge with the remote superproject branch for the branch that each submodule is on**
 
