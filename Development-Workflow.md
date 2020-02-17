@@ -23,11 +23,12 @@ $ ./dev
 ```
 
 ## Frontend Environment Variables and Docker
-To run docker using the environment or production variables configuration for the development environment
+To run docker using the environment variables configuration for either the development or production environment:
 1. From the superproject root direction, open `docker-compose.yml` for editing 
 2. In the frontend service, change the `env_file` value to either `.env.development` or `.env.production`
 ```
   ...
+
   frontend:
     build: ./frontend
     expose:
